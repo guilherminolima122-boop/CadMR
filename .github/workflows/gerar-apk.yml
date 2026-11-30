@@ -9,19 +9,36 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Baixar código do repositório
+      - name: Baixar código
         uses: actions/checkout@v4
 
-      - name: Converter HTML para APK
-        uses: hitesh-1997/html-to-apk-action@v1
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
         with:
-          app_name: "Meu Aplicativo"
-          package_name: "com.meuapp.android"
-          html_dir: "."
+          node-version: 20
+
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Preparar projeto web
+        run: |
+          mkdir -p www
+          find . -maxdepth 1 ! -name '.' ! -name '..' ! -name '.git' ! -name '.github' ! -name 'www' -exec cp -r {} www/ \;
+
+      - name: Criar APK Android com Capacitor
+        run: |
+          npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npx cap init "MeuApp" "com.meuapp.android" --web-dir=www
+          npx cap add android
+          cd android && chmod +x gradlew && ./gradlew assembleDebug
 
       - name: Salvar APK gerado
         uses: actions/upload-artifact@v4
         with:
           name: meu-aplicativo-apk
-          path: "**/*.apk"
+          path: android/app/build/outputs/apk/debug/app-debug.apk
           
