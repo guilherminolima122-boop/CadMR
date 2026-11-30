@@ -23,19 +23,17 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Encontrar pasta com index.html
+      - name: Preparar arquivos web
         run: |
+          mkdir -p /tmp/www_build
           INDEX_PATH=$(find . -iname "index.html" -not -path "./.git/*" | head -n 1)
-          if [ -z "$INDEX_PATH" ]; then
-            echo "ERRO: Nenhum arquivo index.html encontrado!"
-            exit 1
-          fi
           WEB_DIR=$(dirname "$INDEX_PATH")
-          mkdir -p www_build
-          cp -r "$WEB_DIR"/. www_build/
-          if [ ! -f www_build/index.html ]; then
-            mv www_build/[Ii][Nn][Dd][Ee][Xx].[Hh][Tt][Mm][Ll] www_build/index.html
+          cp -r "$WEB_DIR"/. /tmp/www_build/
+          rm -rf /tmp/www_build/.git /tmp/www_build/.github
+          if [ ! -f /tmp/www_build/index.html ]; then
+            mv /tmp/www_build/[Ii][Nn][Dd][Ee][Xx].[Hh][Tt][Mm][Ll] /tmp/www_build/index.html
           fi
+          mv /tmp/www_build ./www_build
 
       - name: Criar APK Android com Capacitor
         run: |
