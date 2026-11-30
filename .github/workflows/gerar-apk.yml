@@ -1,0 +1,27 @@
+name: Gerar APK
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Converter HTML para APK
+        uses: hitesh-1997/html-to-apk-action@v1
+        with:
+          app_name: "Meu Aplicativo"
+          package_name: "com.meuapp.android"
+          html_dir: "."
+
+      - name: Salvar APK gerado
+        uses: actions/upload-artifact@v4
+        with:
+          name: meu-aplicativo-apk
+          path: "**/*.apk"
+          
