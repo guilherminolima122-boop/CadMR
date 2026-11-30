@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>CADDY MR — CAD Espacial WebXR</title>
+  <meta name="theme-color" content="#0B0E14" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <video id="camera-feed" autoplay playsinline muted></video>
+  <div id="vr-camera-split" class="hidden">
+    <canvas id="vr-cam-left"></canvas>
+    <canvas id="vr-cam-right"></canvas>
+  </div>
+  <div id="webgl-container"></div>
+  <canvas id="hand-overlay"></canvas>
+
+  <header class="topbar">
+    <div class="brand">CADDY MR</div>
+    <div id="part-readout" class="readout">Meta Quest 3 · 10 peças</div>
+    <button id="btn-install" class="btn primary hidden">Instalar App</button>
+  </header>
+
+  <div id="dock" class="dock">
+    <button id="btn-passthrough" class="btn">Câmera MR</button>
+    <button id="btn-vr" class="btn">VR Box SBS</button>
+    <button id="btn-explode" class="btn">Explodir</button>
+    <button id="btn-xray" class="btn">Raio-X</button>
+    <button id="btn-assemble" class="btn">Montar</button>
+    <label class="btn file-btn">
+      Carregar GLB/OBJ
+      <input id="file-cad" type="file" accept=".glb,.gltf,.obj" hidden />
+    </label>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

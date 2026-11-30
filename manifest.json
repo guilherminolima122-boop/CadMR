@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "CADDY MR — CAD Espacial WebXR",
+  "short_name": "CADDY MR",
+  "description": "Visualizador CAD 3D em Realidade Mista com MediaPipe Hands e VR Box Side-by-Side.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#0B0E14",
+  "theme_color": "#0B0E14",
+  "icons": [
+    {
+      "src": "./pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
