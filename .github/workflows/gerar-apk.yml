@@ -17,28 +17,41 @@ jobs:
         with:
           node-version: 20
 
-      - name: Configurar Java
+      - name: Configurar Java 21
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '17'
+          java-version: '21'
 
-      - name: Preparar projeto web
+      - name: Configurar Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Encontrar pasta com index.html
         run: |
-          mkdir -p www
-          find . -maxdepth 1 ! -name '.' ! -name '..' ! -name '.git' ! -name '.github' ! -name 'www' -exec cp -r {} www/ \;
+          INDEX_PATH=$(find . -iname "index.html" -not -path "./.git/*" | head -n 1)
+          if [ -z "$INDEX_PATH" ]; then
+            echo "ERRO: Nenhum arquivo index.html encontrado!"
+            exit 1
+          fi
+          WEB_DIR=$(dirname "$INDEX_PATH")
+          mkdir -p www_build
+          cp -r "$WEB_DIR"/. www_build/
+          if [ ! -f www_build/index.html ]; then
+            mv www_build/[Ii][Nn][Dd][Ee][Xx].[Hh][Tt][Mm][Ll] www_build/index.html
+          fi
 
       - name: Criar APK Android com Capacitor
         run: |
+          rm -f package.json package-lock.json
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init "MeuApp" "com.meuapp.android" --web-dir=www
+          npx cap init "CadMR" "com.cadmr.app" --web-dir=www_build
           npx cap add android
           cd android && chmod +x gradlew && ./gradlew assembleDebug
 
       - name: Salvar APK gerado
         uses: actions/upload-artifact@v4
         with:
-          name: meu-aplicativo-apk
+          name: CadMR-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
           
