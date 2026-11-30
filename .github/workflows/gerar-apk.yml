@@ -35,13 +35,25 @@ jobs:
           fi
           mv /tmp/www_build ./www_build
 
-      - name: Criar APK Android com Capacitor
+      - name: Criar APK com Ícone e Permissão de Câmera
         run: |
           rm -f package.json package-lock.json
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/assets
           npx cap init "CadMR" "com.cadmr.app" --web-dir=www_build
           npx cap add android
+
+          if [ -f "icon.png" ]; then
+            mkdir -p assets
+            cp icon.png assets/icon-only.png
+            cp icon.png assets/icon-foreground.png
+            cp icon.png assets/icon-background.png
+            npx capacitor-assets generate --android
+          fi
+
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          sed -i 's/<application/<uses-permission android:name="android.permission.CAMERA" \/>\n    <uses-feature android:name="android.hardware.camera" android:required="false" \/>\n    <application/' "$MANIFEST"
+
           echo 'dependencies { implementation(platform("org.jetbrains.kotlin:kotlin-bom:1.8.22")) }' >> android/app/build.gradle
           cd android && chmod +x gradlew && ./gradlew assembleDebug
 
