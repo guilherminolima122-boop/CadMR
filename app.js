@@ -310,3 +310,14 @@ window.addEventListener('resize', () => {
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
+
+
+window.addEventListener('DOMContentLoaded', async () => {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+    // Para a câmera logo após pedir a permissão, se você só quiser liberar o acesso inicial:
+    stream.getTracks().forEach(track => track.stop());
+  } catch (erro) {
+    console.log("Permissão de câmera negada ou indisponível:", erro);
+  }
+});
